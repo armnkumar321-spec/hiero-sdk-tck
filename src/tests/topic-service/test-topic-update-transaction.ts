@@ -1,4 +1,5 @@
 import { assert, expect } from "chai";
+import { proto } from "@hashgraph/proto";
 
 import { JSONRPCRequest } from "@services/Client";
 import mirrorNodeClient from "@services/MirrorNodeClient";
@@ -1757,6 +1758,25 @@ describe("TopicUpdateTransaction", function () {
       });
     };
 
+    // Verifies a KeyList or ThresholdKey set as the topic's only fee exempt key
+    const verifyTopicUpdateWithFeeExemptKeyList = async (
+      topicId: string,
+      feeExemptKeyList: string,
+    ) => {
+      const { feeExemptKeys } = await consensusInfoClient.getTopicInfo(topicId);
+      expect(feeExemptKeys).to.have.lengthOf(1);
+      expect(
+        Buffer.from(
+          proto.Key.encode(feeExemptKeys![0]._toProtobufKey()).finish(),
+        ).toString("hex"),
+      ).to.equal(feeExemptKeyList);
+
+      const { fee_exempt_key_list: mirrorNodeKeys } =
+        await mirrorNodeClient.getTopicData(topicId);
+      expect(mirrorNodeKeys).to.have.lengthOf(1);
+      expect(mirrorNodeKeys![0].key).to.equal(feeExemptKeyList);
+    };
+
     it("(#1) Updates a topic with valid fee exempt key", async function () {
       const feeExemptPrivateKey = await generateEd25519PrivateKey(this);
       const feeExemptKey = await generateEd25519PublicKey(
@@ -1876,7 +1896,7 @@ describe("TopicUpdateTransaction", function () {
 
       expect(response.status).to.equal("SUCCESS");
       await retryOnError(async function () {
-        await verifyTopicKeyList(topicId, feeExemptKey, "feeExemptKeys");
+        await verifyTopicUpdateWithFeeExemptKeyList(topicId, feeExemptKey);
       });
     });
 
@@ -1905,7 +1925,7 @@ describe("TopicUpdateTransaction", function () {
 
       expect(response.status).to.equal("SUCCESS");
       await retryOnError(async function () {
-        await verifyTopicKeyList(topicId, feeExemptKey, "feeExemptKeys");
+        await verifyTopicUpdateWithFeeExemptKeyList(topicId, feeExemptKey);
       });
     });
 

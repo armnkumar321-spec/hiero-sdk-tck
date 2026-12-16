@@ -1791,11 +1791,15 @@ describe("TokenUpdateTransaction", function () {
       autoRenewPeriod: string,
     ) => {
       expect(autoRenewPeriod).to.equal(
-        (await consensusInfoClient.getTokenInfo(tokenId)).autoRenewPeriod,
+        (
+          await consensusInfoClient.getTokenInfo(tokenId)
+        ).autoRenewPeriod?.seconds.toString(),
       );
 
       expect(autoRenewPeriod).to.equal(
-        (await mirrorNodeClient.getTokenData(tokenId)).auto_renew_period,
+        (
+          await mirrorNodeClient.getTokenData(tokenId)
+        ).auto_renew_period?.toString(),
       );
     };
 
@@ -2730,11 +2734,17 @@ describe("TokenUpdateTransaction", function () {
       tokenId: string,
       metadata: string,
     ) => {
-      expect(metadata).to.equal(
-        (await consensusInfoClient.getTokenInfo(tokenId)).metadata,
-      );
-      expect(metadata).to.equal(
-        (await mirrorNodeClient.getTokenData(tokenId))?.metadata,
+      const metadataConsensus = (
+        await consensusInfoClient.getTokenInfo(tokenId)
+      ).metadata;
+
+      expect(Buffer.from(metadataConsensus!).toString()).to.equal(metadata);
+
+      const metadataMirror = (await mirrorNodeClient.getTokenData(tokenId))
+        .metadata;
+
+      expect(Buffer.from(metadataMirror!, "base64").toString()).to.equal(
+        metadata,
       );
     };
 
