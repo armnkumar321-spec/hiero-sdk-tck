@@ -211,7 +211,7 @@ describe("TokenDissociateTransaction", function () {
       });
 
       await retryOnError(async () => {
-        verifyTokenAssociation(accountId, tokenId);
+        await verifyTokenAssociation(accountId, tokenId);
       });
     });
 

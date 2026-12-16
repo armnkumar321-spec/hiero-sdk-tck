@@ -63,7 +63,7 @@ describe("TokenDeleteTransaction", function () {
       });
 
       await retryOnError(async function () {
-        verifyTokenIsDeleted(tokenId);
+        await verifyTokenIsDeleted(tokenId);
       });
     });
 

@@ -76,7 +76,7 @@ describe("TokenAssociateTransaction", function () {
       });
 
       await retryOnError(async () => {
-        verifyTokenAssociation(accountId, tokenId);
+        await verifyTokenAssociation(accountId, tokenId);
       });
     });
 
@@ -296,13 +296,13 @@ describe("TokenAssociateTransaction", function () {
       });
 
       await retryOnError(async () => {
-        verifyTokenAssociation(accountId, tokenId);
+        await verifyTokenAssociation(accountId, tokenId);
       });
       await retryOnError(async () => {
-        verifyTokenAssociation(accountId, secondTokenId);
+        await verifyTokenAssociation(accountId, secondTokenId);
       });
       await retryOnError(async () => {
-        verifyTokenAssociation(accountId, thirdTokenId);
+        await verifyTokenAssociation(accountId, thirdTokenId);
       });
     });
 

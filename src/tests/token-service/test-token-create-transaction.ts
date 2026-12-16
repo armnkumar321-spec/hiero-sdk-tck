@@ -1849,7 +1849,7 @@ describe("TokenCreateTransaction", function () {
       });
 
       await retryOnError(async () => {
-        verifyTokenExpirationTimeUpdate(response.tokenId, expirationTime);
+        await verifyTokenExpirationTimeUpdate(response.tokenId, expirationTime);
       });
     });
 

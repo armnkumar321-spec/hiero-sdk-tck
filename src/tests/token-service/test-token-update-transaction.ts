@@ -1582,7 +1582,7 @@ describe("TokenUpdateTransaction", function () {
       });
 
       await retryOnError(async function () {
-        verifyTokenUpdateWithNullKey(mutableTokenId, "supplyKey");
+        await verifyTokenUpdateWithNullKey(mutableTokenId, "supplyKey");
       });
     });
 
@@ -1926,7 +1926,7 @@ describe("TokenUpdateTransaction", function () {
       });
 
       await retryOnError(async function () {
-        verifyTokenAutoRenewPeriodUpdate(mutableTokenId, autoRenewPeriod);
+        await verifyTokenAutoRenewPeriodUpdate(mutableTokenId, autoRenewPeriod);
       });
     });
 
@@ -1941,7 +1941,7 @@ describe("TokenUpdateTransaction", function () {
       });
 
       await retryOnError(async function () {
-        verifyTokenAutoRenewPeriodUpdate(mutableTokenId, autoRenewPeriod);
+        await verifyTokenAutoRenewPeriodUpdate(mutableTokenId, autoRenewPeriod);
       });
     });
 
@@ -1973,7 +1973,7 @@ describe("TokenUpdateTransaction", function () {
       });
 
       await retryOnError(async function () {
-        verifyTokenAutoRenewPeriodUpdate(mutableTokenId, autoRenewPeriod);
+        await verifyTokenAutoRenewPeriodUpdate(mutableTokenId, autoRenewPeriod);
       });
     });
 
@@ -2007,7 +2007,7 @@ describe("TokenUpdateTransaction", function () {
       });
 
       await retryOnError(async () => {
-        verifyTokenExpirationTimeUpdate(immutableTokenId, expirationTime);
+        await verifyTokenExpirationTimeUpdate(immutableTokenId, expirationTime);
       });
     });
 
@@ -2025,7 +2025,7 @@ describe("TokenUpdateTransaction", function () {
       });
 
       await retryOnError(async () => {
-        verifyTokenExpirationTimeUpdate(mutableTokenId, expirationTime);
+        await verifyTokenExpirationTimeUpdate(mutableTokenId, expirationTime);
       });
     });
 
@@ -2145,7 +2145,7 @@ describe("TokenUpdateTransaction", function () {
       });
 
       await retryOnError(async () => {
-        verifyTokenExpirationTimeUpdate(mutableTokenId, expirationTime);
+        await verifyTokenExpirationTimeUpdate(mutableTokenId, expirationTime);
       });
     });
 
@@ -2230,7 +2230,7 @@ describe("TokenUpdateTransaction", function () {
       });
 
       await retryOnError(async function () {
-        verifyTokenMemoUpdate(mutableTokenId, memo);
+        await verifyTokenMemoUpdate(mutableTokenId, memo);
       });
     });
 
@@ -2245,7 +2245,7 @@ describe("TokenUpdateTransaction", function () {
       });
 
       await retryOnError(async function () {
-        verifyTokenMemoUpdate(mutableTokenId, memo);
+        await verifyTokenMemoUpdate(mutableTokenId, memo);
       });
     });
 
@@ -2261,7 +2261,7 @@ describe("TokenUpdateTransaction", function () {
       });
 
       await retryOnError(async function () {
-        verifyTokenMemoUpdate(mutableTokenId, memo);
+        await verifyTokenMemoUpdate(mutableTokenId, memo);
       });
     });
 
@@ -2314,7 +2314,7 @@ describe("TokenUpdateTransaction", function () {
 
       // Compare against raw key, ED25519 public key DER-encoding has a 12 byte prefix.
       await retryOnError(async function () {
-        verifyTokenKey(mutableTokenId, publicKey, "feeScheduleKey");
+        await verifyTokenKey(mutableTokenId, publicKey, "feeScheduleKey");
       });
     });
 
@@ -2332,7 +2332,7 @@ describe("TokenUpdateTransaction", function () {
 
       // Compare against raw key, ECDSAsecp256k1 public key DER-encoding has a 14 byte prefix.
       await retryOnError(async function () {
-        verifyTokenKey(mutableTokenId, publicKey, "feeScheduleKey");
+        await verifyTokenKey(mutableTokenId, publicKey, "feeScheduleKey");
       });
     });
 
@@ -2350,7 +2350,7 @@ describe("TokenUpdateTransaction", function () {
 
       // Compare against raw key, ED25519 public key DER-encoding has a 12 byte prefix.
       await retryOnError(async function () {
-        verifyTokenKey(mutableTokenId, publicKey, "feeScheduleKey");
+        await verifyTokenKey(mutableTokenId, publicKey, "feeScheduleKey");
       });
     });
 
@@ -2368,7 +2368,7 @@ describe("TokenUpdateTransaction", function () {
 
       // Compare against raw key, ECDSAsecp256k1 public key DER-encoding has a 14 byte prefix.
       await retryOnError(async function () {
-        verifyTokenKey(mutableTokenId, publicKey, "feeScheduleKey");
+        await verifyTokenKey(mutableTokenId, publicKey, "feeScheduleKey");
       });
     });
 
@@ -2388,7 +2388,7 @@ describe("TokenUpdateTransaction", function () {
       });
 
       await retryOnError(async function () {
-        verifyTokenKeyList(mutableTokenId, keyList.key, "feeScheduleKey");
+        await verifyTokenKeyList(mutableTokenId, keyList.key, "feeScheduleKey");
       });
     });
 
@@ -2408,7 +2408,11 @@ describe("TokenUpdateTransaction", function () {
       });
 
       await retryOnError(async function () {
-        verifyTokenKeyList(mutableTokenId, nestedKeyList.key, "feeScheduleKey");
+        await verifyTokenKeyList(
+          mutableTokenId,
+          nestedKeyList.key,
+          "feeScheduleKey",
+        );
       });
     });
 
@@ -2428,7 +2432,11 @@ describe("TokenUpdateTransaction", function () {
       });
 
       await retryOnError(async function () {
-        verifyTokenKeyList(mutableTokenId, thresholdKey.key, "feeScheduleKey");
+        await verifyTokenKeyList(
+          mutableTokenId,
+          thresholdKey.key,
+          "feeScheduleKey",
+        );
       });
     });
 
@@ -2447,7 +2455,7 @@ describe("TokenUpdateTransaction", function () {
       });
 
       await retryOnError(async function () {
-        verifyTokenUpdateWithNullKey(mutableTokenId, "feeScheduleKey");
+        await verifyTokenUpdateWithNullKey(mutableTokenId, "feeScheduleKey");
       });
     });
 
@@ -2528,7 +2536,7 @@ describe("TokenUpdateTransaction", function () {
 
       // Compare against raw key, ED25519 public key DER-encoding has a 12 byte prefix.
       await retryOnError(async function () {
-        verifyTokenKey(mutableTokenId, key, "pauseKey");
+        await verifyTokenKey(mutableTokenId, key, "pauseKey");
       });
     });
 
@@ -2545,7 +2553,7 @@ describe("TokenUpdateTransaction", function () {
 
       // Compare against raw key, ECDSAsecp256k1 public key DER-encoding has a 14 byte prefix.
       await retryOnError(async function () {
-        verifyTokenKey(mutableTokenId, publicKey, "pauseKey");
+        await verifyTokenKey(mutableTokenId, publicKey, "pauseKey");
       });
     });
 
@@ -2563,7 +2571,7 @@ describe("TokenUpdateTransaction", function () {
 
       // Compare against raw key, ED25519 public key DER-encoding has a 12 byte prefix.
       await retryOnError(async function () {
-        verifyTokenKey(mutableTokenId, publicKey, "pauseKey");
+        await verifyTokenKey(mutableTokenId, publicKey, "pauseKey");
       });
     });
 
@@ -2581,7 +2589,7 @@ describe("TokenUpdateTransaction", function () {
 
       // Compare against raw key, ECDSAsecp256k1 public key DER-encoding has a 14 byte prefix.
       await retryOnError(async function () {
-        verifyTokenKey(mutableTokenId, publicKey, "pauseKey");
+        await verifyTokenKey(mutableTokenId, publicKey, "pauseKey");
       });
     });
 
@@ -2603,7 +2611,7 @@ describe("TokenUpdateTransaction", function () {
       });
 
       await retryOnError(async function () {
-        verifyTokenKeyList(mutableTokenId, key, "pauseKey");
+        await verifyTokenKeyList(mutableTokenId, key, "pauseKey");
       });
     });
 
@@ -2625,7 +2633,7 @@ describe("TokenUpdateTransaction", function () {
       });
 
       await retryOnError(async function () {
-        verifyTokenKeyList(mutableTokenId, key, "pauseKey");
+        await verifyTokenKeyList(mutableTokenId, key, "pauseKey");
       });
     });
 
@@ -2647,7 +2655,7 @@ describe("TokenUpdateTransaction", function () {
       });
 
       await retryOnError(async function () {
-        verifyTokenKeyList(mutableTokenId, key, "pauseKey");
+        await verifyTokenKeyList(mutableTokenId, key, "pauseKey");
       });
     });
 
@@ -2755,7 +2763,7 @@ describe("TokenUpdateTransaction", function () {
       });
 
       await retryOnError(async function () {
-        verifyTokenMetadataUpdate(mutableTokenId, metadata);
+        await verifyTokenMetadataUpdate(mutableTokenId, metadata);
       });
     });
 
@@ -2770,7 +2778,7 @@ describe("TokenUpdateTransaction", function () {
       });
 
       await retryOnError(async function () {
-        verifyTokenMetadataUpdate(mutableTokenId, metadata);
+        await verifyTokenMetadataUpdate(mutableTokenId, metadata);
       });
     });
   });
@@ -2805,7 +2813,7 @@ describe("TokenUpdateTransaction", function () {
 
       // Compare against raw key, ED25519 public key DER-encoding has a 12 byte prefix.
       await retryOnError(async function () {
-        verifyTokenKey(mutableTokenId, key, "metadataKey");
+        await verifyTokenKey(mutableTokenId, key, "metadataKey");
       });
     });
 
@@ -2822,7 +2830,7 @@ describe("TokenUpdateTransaction", function () {
 
       // Compare against raw key, ECDSAsecp256k1 public key DER-encoding has a 14 byte prefix.
       await retryOnError(async function () {
-        verifyTokenKey(mutableTokenId, key, "metadataKey");
+        await verifyTokenKey(mutableTokenId, key, "metadataKey");
       });
     });
 
@@ -2840,7 +2848,7 @@ describe("TokenUpdateTransaction", function () {
 
       // Compare against raw key, ED25519 public key DER-encoding has a 12 byte prefix.
       await retryOnError(async function () {
-        verifyTokenKey(mutableTokenId, publicKey, "metadataKey");
+        await verifyTokenKey(mutableTokenId, publicKey, "metadataKey");
       });
     });
 
@@ -2858,7 +2866,7 @@ describe("TokenUpdateTransaction", function () {
 
       // Compare against raw key, ECDSAsecp256k1 public key DER-encoding has a 14 byte prefix.
       await retryOnError(async function () {
-        verifyTokenKey(mutableTokenId, publicKey, "metadataKey");
+        await verifyTokenKey(mutableTokenId, publicKey, "metadataKey");
       });
     });
 
@@ -2880,7 +2888,7 @@ describe("TokenUpdateTransaction", function () {
       });
 
       await retryOnError(async function () {
-        verifyTokenKeyList(mutableTokenId, key, "metadataKey");
+        await verifyTokenKeyList(mutableTokenId, key, "metadataKey");
       });
     });
 
@@ -2902,7 +2910,7 @@ describe("TokenUpdateTransaction", function () {
       });
 
       await retryOnError(async function () {
-        verifyTokenKeyList(mutableTokenId, key, "metadataKey");
+        await verifyTokenKeyList(mutableTokenId, key, "metadataKey");
       });
     });
 
@@ -2924,7 +2932,7 @@ describe("TokenUpdateTransaction", function () {
       });
 
       await retryOnError(async function () {
-        verifyTokenKeyList(mutableTokenId, key, "metadataKey");
+        await verifyTokenKeyList(mutableTokenId, key, "metadataKey");
       });
     });
 
@@ -2943,7 +2951,7 @@ describe("TokenUpdateTransaction", function () {
       });
 
       await retryOnError(async function () {
-        verifyTokenUpdateWithNullKey(mutableTokenId, "metadataKey");
+        await verifyTokenUpdateWithNullKey(mutableTokenId, "metadataKey");
       });
     });
 

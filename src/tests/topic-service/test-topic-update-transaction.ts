@@ -1876,7 +1876,7 @@ describe("TopicUpdateTransaction", function () {
 
       expect(response.status).to.equal("SUCCESS");
       await retryOnError(async function () {
-        verifyTopicKeyList(topicId, feeExemptKey, "feeExemptKeys");
+        await verifyTopicKeyList(topicId, feeExemptKey, "feeExemptKeys");
       });
     });
 
@@ -1905,7 +1905,7 @@ describe("TopicUpdateTransaction", function () {
 
       expect(response.status).to.equal("SUCCESS");
       await retryOnError(async function () {
-        verifyTopicKeyList(topicId, feeExemptKey, "feeExemptKeys");
+        await verifyTopicKeyList(topicId, feeExemptKey, "feeExemptKeys");
       });
     });
 
