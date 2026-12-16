@@ -272,7 +272,7 @@ describe("AccountAllowanceDeleteTransaction", function () {
           },
         });
       } catch (err: any) {
-        assert.equal(err.data.status, "ACCOUNT_WAS_DELETED");
+        assert.equal(err.data.status, "ACCOUNT_DELETED");
         return;
       }
 

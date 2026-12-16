@@ -544,7 +544,7 @@ describe("ScheduleSignTransaction", function () {
           },
         });
       } catch (err: any) {
-        assert.equal(err.data.status, "SCHEDULE_WAS_DELETED");
+        assert.equal(err.data.status, "SCHEDULE_ALREADY_DELETED");
         return;
       }
 

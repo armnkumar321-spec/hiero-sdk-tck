@@ -2112,7 +2112,7 @@ describe("TokenFeeScheduleUpdateTransaction", function () {
           },
         });
       } catch (err: any) {
-        assert.equal(err.data.status, "INVALID_TOKEN_ID_CUSTOM_FEES");
+        assert.equal(err.data.status, "INVALID_TOKEN_ID_IN_CUSTOM_FEES");
         return;
       }
 
